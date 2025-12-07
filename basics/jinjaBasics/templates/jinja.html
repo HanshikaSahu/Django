@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Chai List
+{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-3xl font-bold text-slate-700">Our Chais</h1>
+  <p class="text-sm text-slate-500">Freshly brewed — handcrafted</p>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+  {% for chai in chais %}
+    <div class="bg-white rounded-lg shadow hover:shadow-lg transition-shadow duration-200 overflow-hidden">
+      <div class="h-48 bg-gray-100 flex items-center justify-center overflow-hidden">
+        {% if chai.image %}
+          <img
+            src="{{ chai.image.url }}"
+            alt="{{ chai.name }}"
+            class="object-cover w-full h-full"
+          />
+        {% else %}
+          <div class="text-gray-400">No image</div>
+        {% endif %}
+      </div>
+      <div class="p-4">
+        <h3 class="text-lg font-semibold text-slate-800">
+          {{ chai.name }}
+        </h3>
+        <p class="text-sm text-slate-500 mt-2">
+          A short description goes here.
+        </p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-sky-600 font-bold">₹80</span>
+          <a
+            href="{% url 'chai_detail' chai.id %}"
+            class="text-sm text-white bg-sky-600 px-3 py-1 rounded hover:bg-sky-700"
+          >
+            Buy
+          </a>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

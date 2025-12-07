@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Chai Detail Page
+{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-3xl font-bold text-slate-700">Chai Detail Page</h1>
+  <p class="text-sm text-slate-500">Freshly brewed — handcrafted</p>
+</div>
+
+<h3>{{chai.name}}</h3>
+<p>{{chai.description}}</p>
+
+
+{% endblock %}
