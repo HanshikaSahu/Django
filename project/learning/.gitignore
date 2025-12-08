@@ -1,0 +1,26 @@
+# Ignore Python virtual environment
+venv/
+env/
+
+# Ignore Django database
+db.sqlite3
+
+# Ignore media uploads
+media/
+
+# Ignore compiled Python files
+__pycache__/
+*.pyc
+
+# Ignore environment variables
+.env
+
+# Ignore IDE files
+.vscode/
+.idea/
+
+# Ignore Node modules if using JS
+node_modules/
+
+# Ignore the requirement file
+requirements.txt
